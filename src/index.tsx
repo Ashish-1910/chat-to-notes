@@ -580,7 +580,7 @@ app.get('/', (c) => {
 
             function formatContent(content, type) {
                 if (type === 'code') {
-                    const cleanContent = content.replace(/```[\\w]*\\n?/, '').replace(/```$/, '');
+                    const cleanContent = content.replace(/\`\`\`[\\w]*\\n?/g, '').replace(/\`\`\`$/g, '');
                     return \`<pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto"><code>\${cleanContent}</code></pre>\`;
                 }
                 
